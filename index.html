@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat Assistant</title>
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!------- Header / Branding ------->
+  <header class="site-header">
+    <div class="header-content">
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/L%27Or%C3%A9al_logo.svg" alt="L'Oréal Paris Logo" class="brand-logo" />
+            <div class="gold-line"></div>
+        </div>
+        <p class="sub-title">SMART PRODUCT ADVISOR</p>
+        <button id="historyBtn" class="btn-history">
+            <span class="material-icons">history</span>
+            <span>HISTORY</span>
+        </button>
+    </div>
+</header>
+
+<div id="historyModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3>CHAT HISTORY</h3>
+            <button onclick="closeHistory()" class="close-modal">&times;</button>
+        </div>
+        <div id="historyContent" class="modal-body">
+            </div>
+        <button onclick="clearHistory()" class="btn-clear-history">CLEAR ALL</button>
+    </div>
+</div>
+<div id="login-overlay" class="login-container">
+  <div class="login-card">
+    
+    <div class="brand-wrapper">
+      <div class="moving-ellipse"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/L%27Or%C3%A9al_logo.svg" alt="L'Oréal" class="login-logo">
+    </div>
+
+    <div id="auth-choices" class="auth-section">
+      <button onclick="showForm('login')" class="btn-primary">LOGIN</button>
+      <button onclick="showForm('create')" class="btn-secondary">CREATE ACCOUNT</button>
+      <button onclick="enterSite()" class="btn-skip">SKIP TO ADVISOR</button>
+    </div>
+
+    <div id="auth-form" class="auth-section" style="display: none;">
+      <h2 id="form-title" class="form-type-label">LOGIN</h2>
+      <input type="email" placeholder="EMAIL ADDRESS" class="login-input">
+      <input type="password" placeholder="PASSWORD" class="login-input">
+      
+      <div class="form-actions">
+        <button onclick="enterSite()" class="btn-primary">CONTINUE</button>
+        <button onclick="showForm('choices')" class="btn-back">BACK</button>
+      </div>
+    </div>
+    
+    <p class="login-tagline">SMART PRODUCT ADVISOR</p>
+  </div>
+</div>
+
+<div id="main-app" style="display: none;">
+  <header class="site-header">
+     </header>
+</div>
+      <!------- Chat Area ------->
+      <main>
+        <section class="chatbox">
+          <div id="chatWindow" class="chat-window">
+            <!-- messages  -->
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <label for="userInput" class="visually-hidden">Message</label>
+            <input
+              id="userInput"
+              name="userInput"
+              type="text"
+              placeholder="Ask me about products or routines…"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="sendBtn">
+              <span class="material-icons">send</span>
+              <span class="visually-hidden">Send</span>
+            </button>
+          </form>
+        </section>
+      </main>
+
+      <!------- Footer Links ------->
+      <footer class="site-footer">
+        <p>&copy; 2026 Company Name. All rights reserved.</p>
+        <nav>
+          <!-- These URLs are placeholders -->
+          <a href="https://www.loreal.com/en/group/global-privacy-policy/">Privacy Policy</a>
+          <a href="https://www.loreal.com/en/group/global-terms-of-use/">Terms of Use</a>
+          <a href="https://www.loreal.com/en/group/global-contact-us/">Contact</a>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- secrets.js can be removed when using Cloudflare Workers for API requests -->
+    <script src="secrets.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
